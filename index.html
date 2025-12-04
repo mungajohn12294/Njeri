@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Alice — A Little Surprise</title>
+<style>
+  :root{
+    --bg1: #0f172a;
+    --bg2: #05233b;
+    --accent: #00d1b2;
+    --accent-2: #ff6b6b;
+    --glass: rgba(255,255,255,0.06);
+    --card: rgba(255,255,255,0.03);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 700px at 10% 10%, rgba(0,200,180,0.08), transparent),
+                radial-gradient(900px 500px at 90% 90%, rgba(255,100,100,0.04), transparent),
+                linear-gradient(180deg,var(--bg1),var(--bg2));
+    color: #e6eef8;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px;
+  }
+
+  .card{
+    width:100%;
+    max-width:1100px;
+    border-radius:18px;
+    padding:28px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 10px 40px rgba(2,6,23,0.7);
+    display:grid;
+    gap:18px;
+    grid-template-columns: 1fr 420px;
+    align-items:start;
+  }
+
+  header{
+    display:flex;
+    gap:16px;
+    align-items:center;
+  }
+  .logo{
+    width:74px;height:74px;
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    background: linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#021021;font-weight:800;font-size:20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5), inset 0 -6px 12px rgba(255,255,255,0.06);
+  }
+
+  h1{
+    margin:0;
+    font-size:24px;
+    line-height:1.05;
+    letter-spacing: -0.02em;
+  }
+  .sub{
+    color: #9fb9cc;
+    font-size:13px;
+    margin-top:6px;
+  }
+
+  /* left column */
+  .left{
+    padding:8px 2px 6px 0;
+  }
+  .intro{
+    margin:12px 0 6px 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:12px;padding:18px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+  }
+  .typed{
+    font-family: var(--mono);
+    background: rgba(0,0,0,0.15);
+    padding:12px;border-radius:8px;
+    font-size:15px;color:#dff7f0;
+    display:flex;align-items:center;gap:12px;
+  }
+  .line{
+    display:flex;gap:12px;align-items:center;
+  }
+  .blinker{
+    width:10px;height:18px;background:linear-gradient(180deg,#fff,#c1ffd3);
+    border-radius:3px;opacity:0.9; animation: blink 1s steps(2, start) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+
+  .buttons{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .btn{
+    border:0;padding:10px 14px;border-radius:10px;font-weight:600;
+    cursor:pointer;background:var(--glass);color:inherit;backdrop-filter: blur(6px);
+    transition: transform .14s ease, box-shadow .14s ease;
+  }
+  .btn:hover{transform: translateY(-4px); box-shadow: 0 10px 25px rgba(3,10,30,0.5)}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),#15d9b4); color:#05232b}
+  .btn.ghost{border:1px solid rgba(255,255,255,0.06)}
+
+  /* terminal sample */
+  .terminal{
+    margin-top:14px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.26), rgba(0,0,0,0.18));
+    border-radius:12px;padding:14px;font-family:var(--mono);font-size:13px;color:#dfeef6;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    overflow:hidden;
+  }
+  .term-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+  .dots{display:flex;gap:6px}
+  .dot{width:12px;height:12px;border-radius:99px;background:#ff5f57;box-shadow: inset 0 -2px 0 rgba(0,0,0,0.2);}
+  .dot:nth-child(2){background:#ffbd2e}
+  .dot:nth-child(3){background:#27c93f}
+  .code{
+    background: transparent; white-space:pre; overflow:auto; max-height:140px;
+    padding-right:10px;
+  }
+  .copy{
+    margin-left:auto;font-size:12px;background:transparent;border:1px solid rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;cursor:pointer;
+  }
+
+  /* right column */
+  .right{
+    padding-left:18px;border-left:1px dashed rgba(255,255,255,0.03);
+    display:flex;flex-direction:column;gap:12px;
+    align-items:stretch;
+  }
+  .panel{background:var(--card);padding:12px;border-radius:12px;box-shadow: inset 0 1px 0 rgba(255,255,255,0.02)}
+  .big{
+    text-align:center;padding:18px;border-radius:12px;
+  }
+  .skill{
+    display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px;border-radius:8px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    margin-bottom:8px;
+  }
+  .meter{height:8px;background:rgba(255,255,255,0.04);border-radius:6px;overflow:hidden;flex:1;margin-left:12px}
+  .meter > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));}
+
+  /* hearts area */
+  .hearts-area{min-height:160px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
+  .drag-hint{color:#a5c4d6;font-size:13px}
+  .heart{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#ffb3b3,#ff6b6b);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;cursor:grab;user-select:none;box-shadow: 0 6px 20px rgba(255,80,80,0.14)}
+
+  .drop{
+    margin-top:10px;border:2px dashed rgba(255,255,255,0.04);padding:10px;border-radius:12px;width:100%;text-align:center;color:#9fb9cc;
+    min-height:70px;display:flex;align-items:center;justify-content:center;
+  }
+
+  /* secret reveal */
+  .secret{
+    margin-top:12px;padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));display:none;
+    text-align:center;font-weight:600;
+  }
+
+  footer{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:6px;color:#9fb9cc;font-size:13px}
+  /* responsive */
+  @media (max-width:980px){
+    .card{grid-template-columns:1fr; padding:18px}
+    .right{border-left:0;padding-left:0}
+  }
+</style>
+</head>
+<body>
+<div class="card" role="main" aria-label="Lilian surprise card">
+  <div class="left">
+    <header>
+      <div class="logo">JD</div>
+      <div>
+        <h1>Hey Alice 👋 — this is a tiny surprise</h1>
+        <div class="sub">Made by John — coding, design & a little mischief</div>
+      </div>
+    </header>
+
+    <div class="intro">
+      <div class="line typed" aria-live="polite">
+        <div style="width:14px;height:14px;border-radius:4px;background:linear-gradient(180deg,#fff,#c1ffd3);opacity:.9"></div>
+        <div style="flex:1">
+          <div id="typedText" style="min-height:22px">Loading... </div>
+        </div>
+        <div class="blinker" aria-hidden="true"></div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn primary" id="impressBtn">Impress Alice ✨</button>
+        <button class="btn ghost" id="showCodeBtn">Show sample code</button>
+        <button class="btn" id="sendMsgBtn">Send a sweet note</button>
+        <button class="btn" id="changeBgBtn">Color slider</button>
+      </div>
+
+      <div class="terminal panel" id="terminal" aria-hidden="true" style="display:none">
+        <div class="term-top">
+          <div class="dots">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+          <div style="margin-left:10px;color:#9fb9cc;font-size:13px">project/true-love</div>
+          <button class="copy" id="copyCode">Copy</button>
+        </div>
+        <div class="code" id="codeSample">
+const sendLove = (to) => {
+  const payload = { to, from: "John", message: "Learning to code for you 💚" };
+  console.log("sending...", payload);
+  // imagine this POSTS to a secure endpoint
+  return { status: "ok", id: "tx_" + Date.now().toString(36) };
+};
+
+const skills = ["HTML","CSS","JavaScript","Animations","UX"];
+skills.forEach(s => console.log("skill:", s));
+        </div>
+      </div>
+
+    </div>
+
+    <div class="panel" style="margin-top:12px;">
+      <div style="display:flex;gap:12px;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-weight:700">Why this page?</div>
+          <div style="color:#9fb9cc;font-size:13px">A playful demo to show what I can build — interactive UI, animations, and a little charm.</div>
+        </div>
+        <div style="text-align:right;color:#9fbcc7">
+          <div style="font-weight:800;font-size:20px">For Alice</div>
+          <div style="font-size:12px">Made with code 💻 & care</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+        <div class="skill"><div>Front-end</div><div class="meter" aria-hidden="true"><i style="width:92%"></i></div></div>
+        <div class="skill"><div>Animations</div><div class="meter" aria-hidden="true"><i style="width:88%"></i></div></div>
+        <div class="skill"><div>Interaction</div><div class="meter" aria-hidden="true"><i style="width:86%"></i></div></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+      <div style="flex:1">
+        <div style="font-weight:700;margin-bottom:6px">Mini message (no backend)</div>
+        <input id="nameInput" placeholder="Write something short to Lilian" style="width:100%;padding:10px;border-radius:8px;border:0;background:rgba(255,255,255,0.02);color:inherit" />
+      </div>
+      <div style="width:140px">
+        <button class="btn primary" id="fakeSendBtn" style="width:100%">Send ✉️</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="right">
+    <div class="panel big">
+      <div style="font-size:18px;font-weight:700">Interactive hearts</div>
+      <div class="hearts-area">
+        <div class="drag-hint">Drag a heart into the box below to reveal a secret</div>
+        <div style="display:flex;gap:8px">
+          <div class="heart" draggable="true" data-msg="You make my day brighter 🌞">❤️</div>
+          <div class="heart" draggable="true" data-msg="Code + Coffee = Me thinking of you ☕️">💗</div>
+          <div class="heart" draggable="true" data-msg="Let's build cool things together 🔧">💖</div>
+        </div>
+
+        <div class="drop" id="dropZone">Drop hearts here</div>
+        <div class="secret" id="secretBox"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font-weight:700">Quick skills demo</div>
+        <div style="font-size:12px;color:#9fb9cc">click "Show sample code" to open</div>
+      </div>
+      <div style="margin-top:10px">
+        <div style="display:flex;gap:8px;align-items:center">
+          <div style="width:36px;height:36;border-radius:8px;background:linear-gradient(90deg,#073642,#0a3a4a);display:flex;align-items:center;justify-content:center;font-weight:700">JS</div>
+          <div>
+            <div style="font-weight:700">Interactive UI</div>
+            <div style="color:#9fb9cc;font-size:13px">Confetti, drag/drop, copy-to-clipboard & typed animation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div>Made by John • small demo</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div style="font-size:12px;color:#9fb9cc">Want it prettier? I can deploy it online.</div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- confetti canvas -->
+<canvas id="confettiCanvas" style="position:fixed;left:0;top:0;pointer-events:none;z-index:9999"></canvas>
+
+<script>
+/* ---------- typed text ---------- */
+const phrases = [
+  "Hi Alice — I'm learning to code for fun and to build things you'll like.",
+  "I make responsive websites, animations, and little interactive surprises.",
+  "Click 'Impress Alice' and see something fun ✨"
+];
+let iPhrase = 0, iChar = 0;
+const typedEl = document.getElementById('typedText');
+
+function typeLoop(){
+  const current = phrases[iPhrase];
+  typedEl.textContent = current.slice(0, iChar);
+  iChar++;
+  if(iChar > current.length){
+    setTimeout(()=>{ iChar = 0; iPhrase = (iPhrase+1)%phrases.length; typeLoop(); }, 1600);
+  } else {
+    setTimeout(typeLoop, 36 + Math.random()*40);
+  }
+}
+typeLoop();
+
+/* ---------- show code panel ---------- */
+const showCodeBtn = document.getElementById('showCodeBtn');
+const terminal = document.getElementById('terminal');
+showCodeBtn.addEventListener('click', ()=> {
+  terminal.style.display = terminal.style.display === 'none' ? 'block' : 'none';
+});
+
+/* ---------- copy code ---------- */
+document.getElementById('copyCode').addEventListener('click', async () => {
+  const txt = document.getElementById('codeSample').textContent;
+  try{ await navigator.clipboard.writeText(txt); alert('Code copied to clipboard — paste it anywhere!'); }
+  catch(e){ alert('Copy failed — your browser may block clipboard access.'); }
+});
+
+/* ---------- fake send (no backend) ---------- */
+document.getElementById('fakeSendBtn').addEventListener('click', ()=> {
+  const msg = document.getElementById('nameInput').value.trim() || "You are awesome, Alice!";
+  showToast(`Pretend-sent: "${msg}"`);
+});
+
+/* ---------- toast ---------- */
+function showToast(msg){
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.position='fixed';
+  t.style.left='50%'; t.style.top='12%';
+  t.style.transform='translateX(-50%)';
+  t.style.background='linear-gradient(90deg,#0ea5a4,#ff7b7b)';
+  t.style.padding='12px 18px'; t.style.borderRadius='12px'; t.style.boxShadow='0 10px 30px rgba(2,6,23,0.6)';
+  t.style.color='#021';
+  t.style.fontWeight='700';
+  t.style.zIndex=99999;
+  document.body.appendChild(t);
+  setTimeout(()=> t.style.opacity='0.01',1600);
+  setTimeout(()=> t.remove(),2200);
+}
+
+/* ---------- hearts drag/drop ---------- */
+const hearts = document.querySelectorAll('.heart');
+const drop = document.getElementById('dropZone');
+const secret = document.getElementById('secretBox');
+
+hearts.forEach(h => {
+  h.addEventListener('dragstart', (e) => {
+    e.dataTransfer.setData('text/plain', h.dataset.msg);
+    h.style.opacity = '0.5';
+  });
+  h.addEventListener('dragend', () => h.style.opacity='1');
+});
+drop.addEventListener('dragover', (e)=> e.preventDefault());
+drop.addEventListener('drop', (e)=>{
+  e.preventDefault();
+  const msg = e.dataTransfer.getData('text/plain') || "You dropped a heart!";
+  secret.textContent = msg;
+  secret.style.display = 'block';
+  secret.animate([{ transform:'translateY(8px)', opacity:0 }, {transform:'translateY(0)', opacity:1}], {duration:400, easing:'cubic-bezier(.2,.9,.3,1)'});
+});
+
+/* ---------- impress button -> confetti + hearts float ---------- */
+const c = document.getElementById('confettiCanvas');
+const ctx = c.getContext('2d');
+let W=0,H=0, particles=[];
+function resizeCanvas(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function random(min,max){ return Math.random()*(max-min)+min; }
+
+function spawnConfetti(x,y){
+  for(let i=0;i<80;i++){
+    particles.push({
+      x: x || random(0,W), y: y || random(0,H/2),
+      vx: random(-6,6), vy: random(-12, -2),
+      size: random(6,14),
+      rot: random(0,360),
+      color: `hsl(${Math.floor(random(0,360))}, 85%, 65%)`,
+      life: random(60,140)
+    });
+  }
+  if(!animating) animate();
+}
+
+let animating = false;
+function animate(){
+  animating = true;
+  ctx.clearRect(0,0,W,H);
+  for(let i=particles.length-1;i>=0;i--){
+    const p = particles[i];
+    p.vy += 0.35; p.x += p.vx; p.y += p.vy;
+    p.rot += p.vx*0.1;
+    p.life--;
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rot*Math.PI/180);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+    ctx.restore();
+    if(p.y > H + 50 || p.life < 0) particles.splice(i,1);
+  }
+  if(particles.length>0) requestAnimationFrame(animate);
+  else { ctx.clearRect(0,0,W,H); animating = false; }
+}
+
+/* floating hearts burst */
+function floatHearts(){
+  const heartsEls = document.querySelectorAll('.heart');
+  heartsEls.forEach((el,i) => {
+    el.animate([{ transform:'translateY(0px)' }, { transform:'translateY(-8px)' }, { transform:'translateY(0px)' }], {
+      duration: 1000 + i*120, iterations: 4, easing:'ease-in-out'
+    });
+  });
+}
+
+/* main button */
+document.getElementById('impressBtn').addEventListener('click', ()=>{
+  spawnConfetti();
+  floatHearts();
+  showToast("Surprise! Hope that made you smile, Alice 😊");
+});
+
+/* ---------- color slider popup (simple) ---------- */
+document.getElementById('changeBgBtn').addEventListener('click', ()=>{
+  const slider = document.createElement('input');
+  slider.type='range'; slider.min=0; slider.max=360; slider.value=170;
+  slider.style.position='fixed'; slider.style.left='50%'; slider.style.top='8%'; slider.style.transform='translateX(-50%)';
+  slider.style.zIndex=99999; slider.style.width='320px';
+  document.body.appendChild(slider);
+  slider.addEventListener('input', ()=> {
+    const hue = slider.value;
+    document.body.style.background = `radial-gradient(1200px 700px at 10% 10%, hsla(${hue},60%,40%,0.06), transparent),
+                radial-gradient(900px 500px at 90% 90%, hsla(${(hue+120)%360},70%,50%,0.04), transparent),
+                linear-gradient(180deg, hsl(${hue},40%,8%), hsl(${(hue+12)%360},30%,10%))`;
+  });
+  setTimeout(()=> slider.remove(), 9000);
+});
+
+/* ---------- small accessibility: keyboard shortcut to trigger impress ---------- */
+window.addEventListener('keydown', (e)=>{
+  if((e.ctrlKey || e.metaKey) && e.key === 'k'){ e.preventDefault(); document.getElementById('impressBtn').click(); }
+});
+
+/* ---------- small polished touches: animate skill meters on load ---------- */
+window.addEventListener('load', ()=>{
+  document.querySelectorAll('.meter i').forEach((el, idx) => {
+    const w = el.style.width || (20 + idx*20) + '%';
+    el.style.width = '0%';
+    setTimeout(()=> el.style.width = w, 250 + idx*120);
+  });
+});
+
+/* ---------- nice courtesy: prevent accidental form submission ---------- */
+document.addEventListener('submit', (e)=> e.preventDefault());
+
+</script>
+</body>
+</html>
